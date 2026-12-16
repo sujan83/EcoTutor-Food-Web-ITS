@@ -1,0 +1,14 @@
+digraph A { rankdir=TB; newrank=true; nodesep=0.3; fontname="Helvetica"; node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#4E6B57"]; edge [color="#4E6B57", fontname="Helvetica", fontsize=9];
+ subgraph cluster_ui { label="Presentation layer (Streamlit)"; style="rounded,filled"; fillcolor="#EEF5EA"; color="#9CB89F";
+  ui1 [label="Tutor page"]; ui2 [label="Food web explorer"]; ui3 [label="What-if lab"]; ui4 [label="Progress dashboard"]; ui5 [label="Ontology inspector"]; }
+ subgraph cluster_t { label="Tutoring engine (Python)"; style="rounded,filled"; fillcolor="#FFF8E7"; color="#D9B26A";
+  ped [label="Pedagogical model\n(prerequisite pathway,\nremediation rules)"]; lm [label="Learner model\n(Bayesian Knowledge\nTracing)"]; qg [label="Question generator\n(9 ontology-driven types)"]; ex [label="Explanation generator\n(derivation chains)"]; wi [label="What-if simulator\n(transitive closure +\ncascade rule)"]; }
+ subgraph cluster_k { label="Knowledge layer"; style="rounded,filled"; fillcolor="#EAF1F8"; color="#8AA8C4";
+  kb [label="KnowledgeBase facade\n(Owlready2)"]; r [label="HermiT reasoner\n(open + local closed world)"]; owl [label="ecotutor.owl\n(OWL 2 DL, RDF/XML)", shape=cylinder]; }
+ db [label="SQLite event log\n(pseudonymous)", shape=cylinder, fillcolor="#F3E5F5"];
+ prot [label="Protégé 5\n(authoring & validation)", fillcolor="#F5F5F5"];
+ ui1 -> ped; ui1 -> qg; ui2 -> ex; ui3 -> wi; ui4 -> lm; ui5 -> kb;
+ ped -> lm; qg -> kb; ex -> kb; wi -> kb; ped -> kb [label="prerequisites"]; {rank=same; ui1; ui2; ui3; ui4; ui5;} {rank=same; ped; lm; qg; ex; wi;} {rank=same; kb; r; db;}
+ kb -> r [dir=both]; kb -> owl [label="load"]; prot -> owl [dir=both, style=dashed];
+ lm -> db [dir=both, label="log / replay"];
+}

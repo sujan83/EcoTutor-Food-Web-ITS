@@ -1,0 +1,7 @@
+digraph P { rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#E8F5E9", color="#4E6B57"]; edge [fontname="Helvetica", fontsize=9];
+ Grass -> Rabbit [label="isEatenBy", color="#2E7D4F"]; Rabbit -> Fox [label="isEatenBy", color="#2E7D4F"];
+ Grass -> Fox [label="energyFlowsTo (inferred, transitive)", style=dashed, color="#1E88E5", fontcolor="#1E88E5", constraint=false];
+ Rabbit -> Grass [label="eats (inverse)", color="#8D6E63", fontcolor="#8D6E63"];
+ Mushroom [fillcolor="#D7CCC8"]; Mushroom -> Fox [label="decomposes", style=dotted];
+ UKWoodland [shape=ellipse, fillcolor="#FFFFFF"]; Fox -> UKWoodland [label="livesIn", color="#9E9E9E"];
+}

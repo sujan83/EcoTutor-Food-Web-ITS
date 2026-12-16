@@ -1,0 +1,8 @@
+digraph U { rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", fontsize=10]; edge [color="#4E6B57", arrowhead=none];
+ L [label="Learner\n(KS3, 11–14)", shape=none, image="", fontsize=11];
+ T [label="Teacher /\nmarker", shape=none, fontsize=11];
+ subgraph cluster_s { label="EcoTutor"; style=rounded; color="#4E6B57"; node [shape=ellipse, style=filled, fillcolor="#EEF5EA", color="#4E6B57"];
+  u1 [label="UC1 Sign in with nickname"]; u2 [label="UC2 Answer adaptive question"]; u3 [label="UC3 Receive explained feedback"]; u4 [label="UC4 Choose an unlocked topic"]; u5 [label="UC5 Explore food web"]; u6 [label="UC6 Run what-if removal"]; u7 [label="UC7 View progress / misconceptions"]; u8 [label="UC8 Delete own data"]; u9 [label="UC9 Inspect ontology & reasoning"]; }
+ L -> u1; L -> u2; L -> u4; L -> u5; L -> u6; L -> u7; L -> u8; T -> u9; T -> u7;
+ u2 -> u3 [style=dashed, arrowhead=open, label="«include»", fontsize=8];
+}

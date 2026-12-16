@@ -1,0 +1,4 @@
+owlready2==0.51
+streamlit==1.68.0
+pandas>=2.2
+pytest>=8.0

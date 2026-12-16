@@ -1,0 +1,5 @@
+digraph D { rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#4E6B57"]; edge [fontname="Helvetica", fontsize=8, color="#4E6B57"];
+ a [label="1. Recommend concept\n(prerequisites + P(L))"]; b [label="2. Generate question\nfrom inferred facts"]; c [label="3. Learner answers"]; d [label="4. Check answer;\nlook up distractor tag"]; e [label="5. BKT update\nP(L) → P(L')"]; f [label="6. Explanation +\nmisconception feedback"]; g [label="7. Log event\n(SQLite)"];
+ a -> b -> c -> d -> e -> f -> g; g -> a [label="next question"];
+ kb [label="Reasoned ontology", shape=cylinder, fillcolor="#EAF1F8"]; kb -> a [style=dashed]; kb -> b [style=dashed]; kb -> f [style=dashed];
+}
